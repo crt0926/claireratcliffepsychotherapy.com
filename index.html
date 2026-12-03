@@ -745,23 +745,17 @@ window.addEventListener('hashchange',applyHash);
 .gp-card .btn{text-align:center}
 @media(max-width:700px){.gp-grid{grid-template-columns:1fr}.gp-box{padding:2.2rem 1.3rem 1.5rem}}
 </style>
-<div class="gp" id="gp" role="dialog" aria-modal="true" aria-label="New groups starting soon">
+<div class="gp" id="gp" role="dialog" aria-modal="true" aria-label="New online group starting soon">
   <div class="gp-box">
     <button class="gp-x" aria-label="Close" onclick="gpClose()">&times;</button>
     <span class="lbl">Starting soon</span>
-    <h2 style="font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2rem);margin:0">Two new online groups</h2>
-    <div class="gp-grid">
+    <h2 style="font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2rem);margin:0">A new online group</h2>
+    <div class="gp-grid" style="grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto">
       <div class="gp-card">
         <span class="lbl" style="margin-bottom:.2rem">Open to everyone · from 6 January</span>
         <h3>Healing Relationships</h3>
         <p>An ongoing monthly membership for reconnecting with yourself, building self-trust and understanding the patterns that shape your relationships. Two live sessions a month, £65 a month, cancel anytime.</p>
         <a class="btn bdk" href="healing-relationships.html" onclick="gpClose()">Find out more</a>
-      </div>
-      <div class="gp-card">
-        <span class="lbl" style="margin-bottom:.2rem">For therapists · from 4 December</span>
-        <h3>Small Group Supervision</h3>
-        <p>A six-month online supervision group for therapists working with couples and relationships. Monthly, two hours, a small group of peers. Book by Wednesday 2 December.</p>
-        <a class="btn bdk" href="small-group-supervision.html" onclick="gpClose()">Find out more</a>
       </div>
     </div>
   </div>
