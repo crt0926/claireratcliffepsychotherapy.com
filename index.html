@@ -554,6 +554,12 @@ nav{top:4px}
     </div>
     <div class="hr"><img class="himg" src="img-lgbtq-home-hero.jpg" alt="" style="object-position:78% 40%" onerror="this.onerror=null;this.src='img-home-supervision-hero.jpg';this.style.objectPosition='center'"/></div>
   </section>
+  <!-- Healing Relationships banner -->
+  <a href="healing-relationships.html" class="hrb" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.6rem;background:var(--sage);color:var(--white);padding:.95rem 1.5rem;text-decoration:none;text-align:center;font-size:.9rem;line-height:1.5">
+    <span style="font-family:var(--serif);font-size:1.1rem">Healing Relationships: a new online group</span>
+    <span style="opacity:.9">First session Wednesday 6 January · two live sessions a month · £65 a month, cancel anytime</span>
+    <span style="border:1px solid rgba(255,255,255,.7);padding:.35rem .9rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase">Find out more →</span>
+  </a>
   <div class="qb" style="position:relative"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--pride)"></div><blockquote>"You are welcome here exactly as you are."</blockquote><cite>Claire · a non-judgemental, LGBTQIA+ affirming practice for everyone</cite></div>
   <section style="padding:5.5rem 0">
     <div class="w">
@@ -731,7 +737,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 window.addEventListener('hashchange',applyHash);
 </script>
-<!-- Groups pop-up (home page only; shown once per 7 days) -->
+<!-- Groups pop-up (home page only; shown once a day; not after a visit to the membership page in this session) -->
 <style>
 .gp{display:none;position:fixed;inset:0;background:rgba(30,32,24,.72);z-index:9000;align-items:center;justify-content:center;padding:1rem}
 .gp.open{display:flex}
@@ -767,7 +773,8 @@ function gpClose(){
 }
 document.addEventListener('DOMContentLoaded',function(){
   var seen=null; try{seen=Number(localStorage.getItem('crp_groups_popup'))||null;}catch(e){}
-  if(seen && (Date.now()-seen)<7*24*60*60*1000) return;
+  if(seen && (Date.now()-seen)<24*60*60*1000) return;
+  try{ if(sessionStorage.getItem('crp_hr_seen')) return; }catch(e){}
   // wait until the cookie banner has been answered, then show after a short pause
   function show(){ document.getElementById('gp').classList.add('open'); }
   function wait(){ if(window.crpConsent===null){ setTimeout(wait,500); } else { setTimeout(show,1500); } }
