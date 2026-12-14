@@ -588,7 +588,7 @@ async function sendFormspree(e, subject, okMsg){
   if(form.querySelector('[name=_gotcha]')?.value){ btn.textContent=original; btn.disabled=false; return; }
   try{
     const res=await fetch('https://formspree.io/f/xrpglpyp',{method:'POST',body:JSON.stringify(fields),headers:{'Accept':'application/json','Content-Type':'application/json'}});
-    if(res.ok){ sf(okMsg); form.reset(); }
+    if(res.ok){ sf(okMsg); form.reset(); crpTrackLead(subject.split(' |')[0]); }
     else sf('Something went wrong. Please email claireratcliffetherapy@gmail.com directly.');
   }catch(err){ sf('Something went wrong. Please email claireratcliffetherapy@gmail.com directly.'); }
   btn.textContent=original; btn.disabled=false;
@@ -683,6 +683,19 @@ document.addEventListener('DOMContentLoaded',function(){
   var f=document.querySelector('.fbo');
   if(f){var a=document.createElement('a');a.className='ckl';a.textContent='Cookie settings';a.href='#';a.onclick=function(e){e.preventDefault();crpCookieSettings();};f.appendChild(a);}
 });
+</script>
+<script>
+// Lead tracking (14 Dec 2026): only when the visitor has accepted cookies (GA/Ads loaded).
+// Sends GA4 'generate_lead' and the Google Ads 'Lead form (details or contact)' conversion.
+function crpTrackLead(name, cb){
+  var done=false; function go(){ if(!done){ done=true; if(cb) cb(); } }
+  if(!window.__gaLoaded || typeof gtag!=='function'){ go(); return; }
+  try{
+    gtag('event','generate_lead',{form_name:name});
+    gtag('event','conversion',{send_to:'AW-18515181473/Kbn0CMfFrMwdEKH_3PxE',value:1.0,currency:'GBP',event_callback:go});
+  }catch(e){}
+  setTimeout(go,1000);
+}
 </script>
 </body>
 </html>
