@@ -575,7 +575,7 @@ function tf(el){
 }
 
 // Generic Formspree sender: serialises the submitted form
-async function sendFormspree(e, subject, okMsg){
+async function sendFormspree(e, subject, okMsg, kitStep){
   e.preventDefault();
   const form=e.target.closest('form');
   const btn=form.querySelector('button[type=submit]');
@@ -588,7 +588,7 @@ async function sendFormspree(e, subject, okMsg){
   if(form.querySelector('[name=_gotcha]')?.value){ btn.textContent=original; btn.disabled=false; return; }
   try{
     const res=await fetch('https://formspree.io/f/xrpglpyp',{method:'POST',body:JSON.stringify(fields),headers:{'Accept':'application/json','Content-Type':'application/json'}});
-    if(res.ok){ sf(okMsg); form.reset(); crpTrackLead(subject.split(' |')[0]); }
+    if(res.ok){ sf(okMsg); form.reset(); crpTrackLead(subject.split(' |')[0]); if(kitStep){ kitStep.then(showKitStep); } }
     else sf('Something went wrong. Please email claireratcliffetherapy@gmail.com directly.');
   }catch(err){ sf('Something went wrong. Please email claireratcliffetherapy@gmail.com directly.'); }
   btn.textContent=original; btn.disabled=false;
@@ -606,10 +606,25 @@ function addEnquirerToKit(form){
     fd.append('fields[last_name]',form.querySelector('#cf-lname')?.value.trim()||'');
     const topic=form.querySelector('#cf-enquiry')?.value||'Something else';
     fd.append('fields[interest]','Website enquiry: '+topic);
-    fetch('https://app.kit.com/forms/9765268/subscriptions',{method:'POST',body:fd,headers:{'Accept':'application/json'}}).catch(()=>{});
+    // Kit usually holds background sign-ups for a security check ("quarantined") and returns a link to it.
+    // We return that link so the thank-you message can offer it to the enquirer.
+    return fetch('https://app.kit.com/forms/9765268/subscriptions',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+      .then(r=>r.json()).then(j=>(j&&j.status==='quarantined'&&/^https:\/\/app\.kit\.com\//.test(j.url||''))?j.url:null)
+      .catch(()=>null);
   }catch(err){}
+  return null;
 }
-function sendContactForm(e){ addEnquirerToKit(e.target.closest('form')); sendFormspree(e,'Website Enquiry | Claire Ratcliffe Psychotherapy','Thank you, your message has been received. Claire will be in touch within 2 working days.'); }
+function showKitStep(url){
+  const p=document.getElementById('modalMsg'); if(!p||!url) return;
+  const d=document.createElement('span');
+  d.style.cssText='display:block;margin-top:1rem;font-size:.92em';
+  d.appendChild(document.createTextNode("One more step to join Claire's mailing list: "));
+  const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.textContent='confirm here';
+  a.style.cssText='color:var(--sage);text-decoration:underline';
+  d.appendChild(a); d.appendChild(document.createTextNode('. You can ignore this if you would rather not.'));
+  p.appendChild(d);
+}
+function sendContactForm(e){ const f=e.target.closest('form'); const kit=f.checkValidity()?addEnquirerToKit(f):null; sendFormspree(e,'Website Enquiry | Claire Ratcliffe Psychotherapy','Thank you, your message has been received. Claire will be in touch within 2 working days.',kit); }
 function submitIntensiveEnquiry(e){ sendFormspree(e,'Couples Intensive Enquiry | Claire Ratcliffe Psychotherapy','Your enquiry has been received. Claire will be in touch within 2 working days.'); }
 function submitSupervisionEnquiry(e){ sendFormspree(e,'Small Group Supervision Enquiry | Claire Ratcliffe Psychotherapy','Thank you, your enquiry has been received. Claire will be in touch within 2 working days.'); }
 
